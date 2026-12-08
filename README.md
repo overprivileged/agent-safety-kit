@@ -25,6 +25,13 @@ Needs: Node.js 22+ (for CC Safety Net), git, python3. Optional: Gitleaks (`brew 
 
 Read the scripts before you run them. That is the point of this kit: never run code you have not looked at.
 
+## What we checked (8 Dec 2026)
+- CC Safety Net 2.9.2 (npm): MIT, signed, built by GitHub CI (SLSA provenance), no install scripts, no dependencies. The hook that checks every command makes no network calls. The CLI only checks npm for updates and downloads rule sources you add yourself. Nothing sends your files or keys anywhere.
+- Claude Code plugin (kenryu42/cc-marketplace -> cc-safety-net, branch `plugin`): same result, no network code in the hook.
+- The kit pins CC Safety Net to the version we checked. Set `CCSN_VERSION` to change it.
+- Gitleaks: install from Homebrew (official formula).
+This is a careful look, not a guarantee. Read the scripts yourself.
+
 ## Honest limits
 - These are guard rails, not a sandbox. A determined attacker or a very creative agent can still find ways around rules. For stronger isolation use Anthropic's sandbox-runtime (`srt`) or a container.
 - Keys that were ever committed stay in git history. Change (rotate) them.

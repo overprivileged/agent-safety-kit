@@ -3,6 +3,7 @@
 # Wraps free open-source tools (credited in README). Run inside your project folder.
 # Every step asks first. Undo with ./uninstall.sh
 set -u
+CCSN_VERSION="${CCSN_VERSION:-2.9.2}"   # version checked by us on 8 Dec 2026
 KIT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJ="$(pwd)"
 G=$'\033[32m'; R=$'\033[31m'; Y=$'\033[33m'; B=$'\033[1m'; N=$'\033[0m'
@@ -24,7 +25,7 @@ if [ -n "$AGENTS" ]; then ok "Agents found:$AGENTS"; else warn "No agent found. 
 echo; echo "${B}Step 1 · Block dangerous commands and secret reads${N} (CC Safety Net)"
 if ! command -v npx >/dev/null 2>&1; then bad "Node.js 22+ needed (https://nodejs.org). Skipping."
 elif ask "Install CC Safety Net for:$AGENTS ?"; then
-  for a in $AGENTS; do npx -y cc-safety-net@latest install --"$a" >/dev/null 2>&1 && ok "Protected: $a" || warn "Could not install for $a (run: npx cc-safety-net install --$a)"; done
+  for a in $AGENTS; do npx -y cc-safety-net@${CCSN_VERSION} install --"$a" >/dev/null 2>&1 && ok "Protected: $a" || warn "Could not install for $a (run: npx cc-safety-net install --$a)"; done
 fi
 
 # 3) Keep secrets out of the agent's view (project rules)
