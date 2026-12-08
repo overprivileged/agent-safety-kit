@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# agent-safety-kit: block commits that contain secrets (Gitleaks)
+command -v gitleaks >/dev/null 2>&1 || exit 0
+gitleaks git --pre-commit --staged --redact -v 2>/dev/null || gitleaks protect --staged --redact -v
