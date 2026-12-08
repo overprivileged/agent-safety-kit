@@ -15,7 +15,7 @@ It does not replace any tool. It installs and configures free open-source tools 
 
 ## Use
 ```bash
-git clone <this repo> ~/agent-safety-kit
+git clone https://github.com/overprivileged/agent-safety-kit ~/agent-safety-kit
 cd your-project
 ~/agent-safety-kit/check.sh      # see the red/green report, changes nothing
 ~/agent-safety-kit/setup.sh      # fix it; every step asks first
